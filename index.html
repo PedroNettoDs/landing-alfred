@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfred — às suas ordens, sem sair de casa</title>
+<meta name="description" content="Assistente pessoal que roda no seu computador, com modelos de IA locais. Agenda, tarefas, e-mail, WhatsApp e pesquisa, e nada seu vai para a nuvem.">
+<meta name="theme-color" content="#16181b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alfred — às suas ordens, sem sair de casa">
+<meta property="og:description" content="Assistente pessoal com IA local. Nada seu vai para a nuvem.">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <symbol id="simbolo" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.12 6.36L2.96 6.29 2.84 6.28 2.66 6.31 2.55 6.35 2.41 6.45 2.30 6.60 2.26 6.71 2.23 6.88 2.26 7.06 2.56 8.09 2.69 8.64 2.89 9.76 3.01 10.88 3.05 11.99 3.01 13.12 2.89 14.24 2.69 15.36 2.56 15.91 2.24 17.00 2.24 17.18 2.30 17.40 2.46 17.59 2.66 17.69 2.84 17.72 3.01 17.69 3.17 17.61 8.29 14.08 8.38 14.00 8.48 13.86 8.52 13.76 8.55 13.59 8.55 10.41 8.52 10.24 8.42 10.04 8.29 9.92ZM11.03 9.31L10.69 9.39 10.48 9.50 10.30 9.65 10.09 9.93 9.97 10.27 9.95 10.50 9.95 13.50 9.97 13.73 10.04 13.96 10.22 14.26 10.39 14.43 10.69 14.61 10.92 14.68 11.15 14.70 12.85 14.70 13.08 14.68 13.31 14.61 13.61 14.43 13.78 14.26 13.96 13.96 14.04 13.62 14.05 10.50 14.03 10.27 13.96 10.04 13.85 9.83 13.70 9.65 13.42 9.44 13.20 9.35 12.85 9.30ZM15.66 9.96L15.52 10.14 15.48 10.24 15.45 10.41 15.45 13.59 15.48 13.76 15.58 13.96 15.71 14.08 20.88 17.64 21.04 17.71 21.22 17.72 21.39 17.68 21.54 17.59 21.63 17.50 21.72 17.35 21.76 17.24 21.76 17.06 21.44 15.91 21.31 15.36 21.11 14.24 20.99 13.12 20.95 11.99 20.99 10.88 21.11 9.76 21.31 8.64 21.44 8.09 21.76 6.94 21.74 6.71 21.63 6.50 21.45 6.35 21.28 6.29 21.04 6.29 20.88 6.36Z"/></symbol>
+  <symbol id="i-conversa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8.5L6 19.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-carta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></g></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+  <symbol id="i-pendencias" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5h4.5l1.5 2.5h4l1.5-2.5H20"/><path d="M5.7 6.2L4 13.5V18a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 18v-4.5l-1.7-7.3A1.5 1.5 0 0 0 16.8 5H7.2a1.5 1.5 0 0 0-1.5 1.2z"/></g></symbol>
+  <symbol id="i-pesquisa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></symbol>
+  <symbol id="i-tela" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5"/><path d="M9 20h6M12 16v4"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-jornal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="1.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></g></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 18.5V6M6.5 11.5L12 6l5.5 5.5"/></symbol>
+  <symbol id="i-anexo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20zM14 3.5V8h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5.5 12.5l4 4 9-9.5"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 7l5 5-5 5"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="largura topo__linha">
+    <a class="marca" href="#inicio" aria-label="Alfred, início">
+      <svg class="marca__simbolo" aria-hidden="true"><use href="#simbolo"/></svg>
+      <span class="marca__nome">Alfred</span>
+    </a>
+    <nav class="topo__nav" aria-label="Seções">
+      <a href="#funcoes">Funções</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#requisitos">Requisitos</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="botao botao--pequeno" href="#demonstracao">Pedir demonstração</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ===== abertura: texto à esquerda, conversa ao vivo à direita ===== -->
+  <section class="abertura" id="inicio" aria-labelledby="titulo-abertura">
+    <div class="largura abertura__grade">
+      <div class="abertura__texto">
+        <p class="rotulo">Assistente pessoal, inteiro no seu computador</p>
+        <h1 id="titulo-abertura" class="abertura__titulo">
+          Às suas ordens
+          <span class="troca" aria-hidden="true"><span class="troca__trilho"><span>na agenda.</span><span>no <span class="sem-quebra">e-mail</span>.</span><span>no WhatsApp.</span><span>na pesquisa.</span><span>sem sair de casa.</span></span></span>
+          <span class="so-leitor">sem sair de casa.</span>
+        </h1>
+        <p class="abertura__sub">O Alfred cuida da agenda, das tarefas e das pendências de <span class="sem-quebra">e-mail</span> e WhatsApp, pesquisa e opera a tela quando você pede. Tudo com modelos de IA que rodam na sua máquina. Nada seu vai para a nuvem.</p>
+        <div class="acoes">
+          <a class="botao" href="https://wa.me/5514991364099?text=Ol%C3%A1%2C%20Alfred.%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o." rel="noopener">
+            <svg class="botao__icone" aria-hidden="true"><use href="#i-conversa"/></svg>Pedir demonstração pelo WhatsApp
+          </a>
+          <a class="link-discreto" href="mailto:contato@nettotech.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Alfred">ou escreva para contato@nettotech.com.br</a>
+        </div>
+      </div>
+
+      <figure class="conversa" aria-label="Exemplo de conversa: o Alfred resume as pendências e só envia a mensagem depois da sua aprovação.">
+        <div class="conversa__topo" aria-hidden="true">
+          <svg class="conversa__simbolo"><use href="#simbolo"/></svg>
+          <span><strong>Alfred</strong><span class="conversa__estado"><span class="ponto"></span>ligado</span></span>
+        </div>
+        <div class="conversa__falas">
+          <div class="fala fala--dono e1">Alfred, o que ficou pendente hoje?</div>
+          <div class="fala fala--alfred e2">Três itens, senhor. Dois <span class="sem-quebra">e-mails</span> aguardam resposta, e o contador pediu o recibo de novembro pelo WhatsApp. Posso enviar o recibo a ele?</div>
+          <div class="aprovacao e3">
+            <p class="aprovacao__titulo">Enviar mensagem no WhatsApp</p>
+            <p class="aprovacao__detalhe">Para o contador, com <span class="arquivo"><svg aria-hidden="true"><use href="#i-anexo"/></svg>recibo-novembro.pdf</span></p>
+            <div class="aprovacao__botoes"><span class="mini-botao mini-botao--sim">Aprovar</span><span class="mini-botao">Negar</span></div>
+          </div>
+          <p class="conversa__nota e4"><svg aria-hidden="true"><use href="#i-check"/></svg>Aprovado por você. Enviado às 18:42.</p>
+          <div class="fala fala--alfred e5">Feito. Deixo os dois <span class="sem-quebra">e-mails</span> para amanhã às 9h?</div>
+        </div>
+        <div class="conversa__campo" aria-hidden="true"><span>Escreva para o Alfred…</span><span class="conversa__enviar"><svg><use href="#i-enviar"/></svg></span></div>
+      </figure>
+    </div>
+
+    <div class="largura abertura__fecho">
+      <p>Sua agenda, seus <span class="sem-quebra">e-mails</span> e o seu WhatsApp num lugar só, no seu computador. Sem nuvem, sem conta nova e sem mais um aplicativo para aprender.</p>
+      <p class="abertura__frase">Basta chamar o <span>Alfred</span>.</p>
+    </div>
+  </section>
+
+  <!-- ===== o serviço ===== -->
+  <section class="secao" id="servico" aria-labelledby="titulo-servico">
+    <div class="largura">
+      <p class="rotulo">O serviço</p>
+      <h2 id="titulo-servico" class="secao__titulo">Discreto no trato, preciso no serviço.</h2>
+      <p class="secao__sub">Ele fala pouco e não exagera. Diz o que fez, o que falta e o que precisa do seu sim.</p>
+      <ul class="servicos">
+        <li><svg aria-hidden="true"><use href="#i-agenda"/></svg><h3>Agenda e tarefas</h3><p>Marca compromissos, acompanha as tarefas e lembra do que vence.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-pendencias"/></svg><h3><span class="sem-quebra">E-mail</span> e WhatsApp</h3><p>Lê, separa o que importa e redige as respostas. Enviar, só com a sua aprovação.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-pesquisa"/></svg><h3>Pesquisa</h3><p>Procura na web e nas suas notas e entrega o resumo com as fontes.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-tela"/></svg><h3>Tela e máquinas virtuais</h3><p>Vê a tela e opera o computador ou uma máquina virtual, passo a passo.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-code"/></svg><h3>Modo Code</h3><p>Trabalha numa pasta de projeto: lê, edita, testa e anota o que mudou.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-jornal"/></svg><h3>Briefing do dia</h3><p>As notícias e os compromissos do dia num resumo curto, pela manhã.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== funções demonstradas ===== -->
+  <section class="secao secao--faixa" id="funcoes" aria-labelledby="titulo-funcoes">
+    <div class="largura">
+      <p class="rotulo">Por dentro</p>
+      <h2 id="titulo-funcoes" class="secao__titulo">Tudo ajustável. Nada complicado.</h2>
+      <p class="secao__sub">O que fica por trás de cada resposta, do jeito que aparece no Alfred.</p>
+
+      <div class="demos">
+
+        <article class="demo demo--largo" aria-labelledby="d-jogo">
+          <div class="demo__texto">
+            <h3 id="d-jogo">Modo jogo</h3>
+            <p>Um clique e o Alfred sai da frente: tira os modelos da placa de vídeo, pausa as rotinas e o WhatsApp e deixa o computador inteiro para você. Outro clique e ele volta de onde parou. As pendências continuam esperando.</p>
+            <p class="demo__dica">Experimente a chave ao lado.</p>
+          </div>
+          <div class="jogo">
+            <input type="checkbox" id="modo-jogo" class="jogo__chave">
+            <label for="modo-jogo" class="jogo__botao">
+              <span class="jogo__trilho" aria-hidden="true"><span class="jogo__bolinha"></span></span>
+              <span class="jogo__estado"><span class="se-ligado">Alfred ligado</span><span class="se-jogo">Modo jogo</span></span>
+            </label>
+            <dl class="jogo__painel">
+              <div class="jogo__vram">
+                <dt>Placa de vídeo em uso</dt>
+                <dd><span class="jogo__barra" aria-hidden="true"><i></i></span><span class="se-ligado">7,8 de 12 GB</span><span class="se-jogo">livre</span></dd>
+              </div>
+              <div><dt>Modelos de IA</dt><dd><span class="se-ligado">carregados</span><span class="se-jogo">fora da placa</span></dd></div>
+              <div><dt>Rotinas e briefings</dt><dd><span class="se-ligado">no horário</span><span class="se-jogo">pausadas</span></dd></div>
+              <div><dt>WhatsApp</dt><dd><span class="se-ligado">atendendo</span><span class="se-jogo">em pausa</span></dd></div>
+              <div><dt>Pendências</dt><dd>esperando por você</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="demo" aria-labelledby="d-modelo">
+          <h3 id="d-modelo">Troca do modelo de linguagem</h3>
+          <p>Escolha o modelo da conversa entre os que estão instalados, ou deixe no automático.</p>
+          <ul class="mini-lista" aria-label="Exemplo do seletor de modelo">
+            <li>Automático</li>
+            <li class="mini-lista__ativo"><svg aria-hidden="true"><use href="#i-check"/></svg>Modelo padrão <span>8 GB</span></li>
+            <li>Modelo leve <span>6,6 GB</span></li>
+            <li>Modelo grande <span>22 GB</span></li>
+          </ul>
+        </article>
+
+        <article class="demo" aria-labelledby="d-parametros">
+          <h3 id="d-parametros">Configuração de parâmetros</h3>
+          <p>Contexto, memória da conversa, prazo das aprovações e ferramentas liberadas, cada um no seu lugar.</p>
+          <dl class="mini-tabela" aria-label="Exemplo de parâmetros">
+            <div><dt>Contexto</dt><dd>32 mil tokens</dd></div>
+            <div><dt>Mensagens lembradas</dt><dd>12</dd></div>
+            <div><dt>Aprovação expira em</dt><dd>5 min</dd></div>
+            <div><dt>Ferramentas liberadas</dt><dd>4 de 13</dd></div>
+          </dl>
+        </article>
+
+        <article class="demo" aria-labelledby="d-lab">
+          <h3 id="d-lab">Laboratório de ideias</h3>
+          <p>Teste uma ideia antes de levar adiante. Uma população de personas avalia as suas opções, e os especialistas propõem outras.</p>
+          <ol class="mini-passos" aria-label="Exemplo de uma rodada do laboratório">
+            <li><span>Opções</span>você traz até 6 ideias</li>
+            <li><span>População</span>12 personas: público, comprador, especialista e cético</li>
+            <li><span>Propostas</span>os especialistas sugerem novas ideias</li>
+          </ol>
+        </article>
+
+        <article class="demo" aria-labelledby="d-fila">
+          <h3 id="d-fila">Fila de processamento</h3>
+          <p>Um trabalho por vez na placa de vídeo, com prioridade: quando você fala, a sua conversa passa na frente.</p>
+          <ol class="mini-fila" aria-label="Exemplo da fila">
+            <li class="mini-fila__agora"><span class="ponto"></span><span class="mini-fila__nome">Conversa com você</span><span class="mini-fila__estado">rodando</span></li>
+            <li><span class="mini-fila__nome">Leitura dos <span class="sem-quebra">e-mails</span></span><span class="mini-fila__estado">na fila</span></li>
+            <li><span class="mini-fila__nome">Briefing da tarde</span><span class="mini-fila__estado">na fila</span></li>
+          </ol>
+        </article>
+
+        <article class="demo" aria-labelledby="d-limpeza">
+          <h3 id="d-limpeza">Limpeza de <span class="sem-quebra">e-mails</span></h3>
+          <p>O que pode sair da caixa de entrada vem em lotes, e cada lote só sai com o seu aprovar.</p>
+          <div class="mini-lote" aria-label="Exemplo de lote de limpeza">
+            <p><strong>Lote de promoções</strong> · 38 <span class="sem-quebra">e-mails</span> de 6 remetentes</p>
+            <div class="aprovacao__botoes"><span class="mini-botao mini-botao--sim">Aprovar</span><span class="mini-botao">Recusar</span></div>
+          </div>
+        </article>
+
+        <article class="demo" aria-labelledby="d-treino">
+          <h3 id="d-treino">Aprende com o uso</h3>
+          <p>Cada conversa vira memória, e um modelo de decisão local é treinado com os seus próprios dados, sem sair da máquina.</p>
+          <div class="mini-numeros" aria-label="Resultado do treino com e-mails">
+            <p><strong>85%</strong><span>das triagens decididas sozinho</span></p>
+            <p><strong>87%</strong><span>de acerto nessas decisões</span></p>
+          </div>
+          <p class="demo__fonte">Treino com 615 <span class="sem-quebra">e-mails</span> reais, medido em <span class="sem-quebra">e-mails</span> que ficaram fora do treino.</p>
+        </article>
+
+        <article class="demo" aria-labelledby="d-progressiva">
+          <h3 id="d-progressiva">Inteligência operacional progressiva</h3>
+          <p>As decisões do dia a dia passam aos poucos para um modelo rápido, treinado com o seu uso. Quando ele não tem certeza, o modelo de linguagem decide. O rápido decide, o grande escreve.</p>
+          <ol class="mini-cascata" aria-label="Como a decisão é tomada">
+            <li><strong>Modelo de decisão</strong><span>menos de um segundo, sem usar a placa de vídeo</span></li>
+            <li><strong>Modelo de linguagem</strong><span>só quando falta certeza</span></li>
+          </ol>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== princípios ===== -->
+  <section class="principios" aria-label="Como ele trabalha">
+    <div class="largura principios__lista">
+      <p>Pergunta antes de agir.</p>
+      <p>Lembra do que importa.</p>
+      <p>Não fala mais que o necessário.</p>
+    </div>
+  </section>
+
+  <!-- ===== privacidade ===== -->
+  <section class="secao" id="privacidade" aria-labelledby="titulo-privacidade">
+    <div class="largura privacidade">
+      <div>
+        <p class="rotulo">Privacidade</p>
+        <h2 id="titulo-privacidade" class="secao__titulo">O que é seu fica em casa.</h2>
+        <p class="secao__sub">O Alfred roda no seu computador, com modelos de IA abertos. Conversas, agenda, <span class="sem-quebra">e-mails</span> e notas não passam por servidores de terceiros.</p>
+      </div>
+      <dl class="garantias">
+        <div><dt>Modelos locais</dt><dd>A inteligência roda na sua máquina, não num serviço de IA na nuvem.</dd></div>
+        <div><dt>Nada sem o seu sim</dt><dd>Enviar, apagar e executar pedem aprovação, uma ação de cada vez.</dd></div>
+        <div><dt>Tudo à vista</dt><dd>Cada passo fica registrado, e você pode ler o raciocínio por trás de cada resposta.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== requisitos mínimos ===== -->
+  <section class="secao" id="requisitos" aria-labelledby="titulo-requisitos">
+    <div class="largura">
+      <p class="rotulo">Requisitos mínimos</p>
+      <h2 id="titulo-requisitos" class="secao__titulo">O que o seu computador precisa ter.</h2>
+      <p class="secao__sub">Como os modelos rodam na sua máquina, a placa de vídeo é o que mais pesa.</p>
+      <dl class="metricas">
+        <div class="metrica">
+          <dt>Placa de vídeo</dt>
+          <dd><strong>8 GB</strong><span>de memória de vídeo, NVIDIA</span><em>Recomendado: 12 GB</em></dd>
+        </div>
+        <div class="metrica">
+          <dt>Memória</dt>
+          <dd><strong>16 GB</strong><span>de RAM</span><em>Recomendado: 32 GB, para a pesquisa profunda</em></dd>
+        </div>
+        <div class="metrica">
+          <dt>Disco</dt>
+          <dd><strong>10 GB</strong><span>livres para os modelos padrão</span><em>Mais 22 GB para a pesquisa profunda</em></dd>
+        </div>
+        <div class="metrica">
+          <dt>Sistema</dt>
+          <dd><strong>Linux</strong><span>Ubuntu ou Arch, com o driver NVIDIA</span><em>Aplicativo de celular: Android</em></dd>
+        </div>
+      </dl>
+      <p class="referencia">Máquina de referência, onde o Alfred é feito e testado: Ryzen 5 4500 · RTX 3060 com 12 GB · 32 GB de RAM · Kubuntu 25.10.</p>
+    </div>
+  </section>
+
+  <!-- ===== onde ===== -->
+  <section class="secao secao--faixa" aria-labelledby="titulo-onde">
+    <div class="largura">
+      <p class="rotulo">Onde ele está</p>
+      <h2 id="titulo-onde" class="secao__titulo">No computador, no navegador e no bolso.</h2>
+      <ul class="lugares">
+        <li><h3>Aplicativo para Linux</h3><p>Uma janela pequena ao lado do trabalho, que abre e fecha sem atrapalhar.</p></li>
+        <li><h3>Painel no navegador</h3><p>Agenda, pendências, pesquisas e o estado do sistema em telas completas.</p></li>
+        <li><h3>Aplicativo de celular</h3><p>A conversa e os avisos urgentes quando você está fora.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== demonstração ===== -->
+  <section class="secao chamada" id="demonstracao" aria-labelledby="titulo-demonstracao">
+    <div class="largura chamada__grade">
+      <div>
+        <p class="rotulo">Demonstração</p>
+        <h2 id="titulo-demonstracao" class="secao__titulo">Permita que ele se apresente.</h2>
+        <p class="secao__sub">Mande uma mensagem e combinamos uma demonstração. Respondemos pelo mesmo canal.</p>
+      </div>
+      <div class="cartao-contato">
+        <div class="cartao-contato__topo">
+          <svg class="cartao-contato__simbolo" aria-hidden="true"><use href="#simbolo"/></svg>
+          <div><p class="cartao-contato__nome">Alfred</p><p class="cartao-contato__sub">Escolha por onde prefere falar</p></div>
+        </div>
+        <a class="canal canal--principal" href="https://wa.me/5514991364099?text=Ol%C3%A1%2C%20Alfred.%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o." rel="noopener">
+          <svg aria-hidden="true"><use href="#i-conversa"/></svg><span>WhatsApp<small>A mensagem já vai escrita</small></span><svg class="canal__seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+        <a class="canal" href="mailto:contato@nettotech.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Alfred&amp;body=Ol%C3%A1%2C%20Alfred.%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o.">
+          <svg aria-hidden="true"><use href="#i-carta"/></svg><span><span class="sem-quebra">E-mail</span><small>contato@nettotech.com.br</small></span><svg class="canal__seta" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== perguntas ===== -->
+  <section class="secao" id="perguntas" aria-labelledby="titulo-perguntas">
+    <div class="largura perguntas">
+      <div>
+        <p class="rotulo">Perguntas</p>
+        <h2 id="titulo-perguntas" class="secao__titulo">As que costumam fazer.</h2>
+      </div>
+      <div class="perguntas__lista">
+        <details>
+          <summary><span>Meus dados saem do computador?</span></summary>
+          <p>Não. Conversas, agenda, <span class="sem-quebra">e-mails</span> e notas ficam na sua máquina, e os modelos de IA rodam nela. A internet só entra quando você pede uma pesquisa na web ou quando o Alfred envia uma mensagem por você.</p>
+        </details>
+        <details>
+          <summary><span>Ele faz alguma coisa sem eu pedir?</span></summary>
+          <p>Ler e pesquisar, sim, quando você libera. Enviar mensagem, apagar e executar comando pedem a sua aprovação a cada vez.</p>
+        </details>
+        <details>
+          <summary><span>Funciona com o meu WhatsApp e o meu <span class="sem-quebra">e-mail</span>?</span></summary>
+          <p>Sim. Ele lê as conversas e a caixa de entrada, aponta o que está pendente e redige as respostas. O envio só sai com o seu sim.</p>
+        </details>
+        <details>
+          <summary><span>Ele atrapalha quando eu preciso do computador inteiro?</span></summary>
+          <p>Não precisa. O modo jogo tira os modelos da placa de vídeo e pausa as rotinas com um clique, e outro clique traz tudo de volta.</p>
+        </details>
+        <details>
+          <summary><span>Em que computador ele roda?</span></summary>
+          <p>Hoje, em Linux, com placa de vídeo NVIDIA. Os números estão em <a href="#requisitos">requisitos mínimos</a>, e na demonstração vemos se a sua máquina serve.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ferramentas para profissionais ===== -->
+  <section class="secao" id="ferramentas" aria-labelledby="titulo-ferramentas">
+    <div class="largura">
+      <p class="rotulo">Acesso a ferramentas avançadas</p>
+      <h2 id="titulo-ferramentas" class="secao__titulo">Ferramentas para profissionais, nada complicadas.</h2>
+      <p class="secao__sub">Uma coleção à parte, com o mesmo princípio do Alfred: tudo roda na sua máquina, com IA local, e cada ferramenta é um script que não deixa nada instalado.</p>
+      <ul class="ferramentas">
+        <li><h3>Transcrição local</h3><p>Áudio e vídeo em texto, um ou vários de uma vez, com o mapa da história de uma pasta inteira.</p></li>
+        <li><h3>Pós-produção de vídeo</h3><p>Plano de cortes, descrição e thumbnail com IA local, para quem publica no YouTube.</p></li>
+        <li><h3>Leitura de qualquer arquivo</h3><p>O texto de documentos e a transcrição e a descrição de imagens.</p></li>
+        <li><h3>Vídeo para GIF</h3><p>Com prévia das cores e estimativa do tamanho final antes de converter.</p></li>
+        <li><h3>Rede e firewall</h3><p>Portas abertas, regras do firewall e conexões, com o parecer da IA local.</p></li>
+        <li><h3>Implantação segura</h3><p>CVEs, notícias e guias reunidos num relatório antes de publicar um produto.</p></li>
+      </ul>
+      <a class="botao botao--contorno" href="https://wa.me/5514991364099?text=Ol%C3%A1%2C%20Alfred.%20Gostaria%20de%20acesso%20%C3%A0s%20ferramentas%20para%20profissionais." rel="noopener">
+        <svg class="botao__icone" aria-hidden="true"><use href="#i-conversa"/></svg>Pedir acesso às ferramentas
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== consultoria ===== -->
+  <section class="secao consultoria" id="consultoria" aria-labelledby="titulo-consultoria">
+    <div class="largura consultoria__grade">
+      <div>
+        <p class="rotulo">Consultoria</p>
+        <h2 id="titulo-consultoria" class="secao__titulo">Desenvolvimento de software com o Pedro Netto.</h2>
+      </div>
+      <div class="consultoria__texto">
+        <p>Quem fez o Alfred pode fazer o seu sistema. Pedro Netto é analista de infraestrutura e automação e atende projetos de software sob medida, do código à máquina onde ele roda.</p>
+        <ul class="consultoria__areas">
+          <li>Automação e agentes de IA</li>
+          <li>Python e sistemas web</li>
+          <li>DevOps, CI/CD e nuvem</li>
+          <li>Infraestrutura como código</li>
+        </ul>
+        <a class="botao" href="https://nettotech.com.br" rel="noopener">Conhecer a NettoTech<svg class="botao__icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="largura rodape__linha">
+    <a class="marca" href="#inicio" aria-label="Alfred, voltar ao início">
+      <svg class="marca__simbolo" aria-hidden="true"><use href="#simbolo"/></svg>
+      <span class="marca__nome">Alfred</span>
+    </a>
+    <p>Um projeto <a href="https://nettotech.com.br" rel="noopener">NettoTech</a>. Esta página não usa cookies nem carrega nada de fora.</p>
+    <p><a href="mailto:contato@nettotech.com.br">contato@nettotech.com.br</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
